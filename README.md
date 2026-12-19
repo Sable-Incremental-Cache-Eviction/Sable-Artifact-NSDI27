@@ -153,7 +153,7 @@ done
 ### Interpreting the results
 
 - The counts in the logs (rules, updates, evictions and megaflows) are determined by the datasets, which are generated from a fixed seed.
-- Sable's times are measured on the machine that runs the experiments. Iterative revalidation's times come from OVS logs measured once on separate hardware and committed in `ggplots/data/ovs/`; the artifact does not rerun OVS. The speedups in Figure 5b therefore relate those OVS times to Sable's times on your machine.
+- Sable's times are measured on the machine that runs the experiments. Iterative revalidation's times come from the OVS logs included in `ggplots/data/ovs/`; they do not need to be repeated, so the artifact uses them directly instead of rerunning OVS. The speedups in Figure 5b relate these OVS times to Sable's times.
 - Figure 5c adds random jitter to its latency samples, so it varies slightly between runs.
 
 ## Run a single experiment
