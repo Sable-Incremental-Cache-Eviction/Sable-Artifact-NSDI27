@@ -13,6 +13,7 @@ The NSDI '27 artifact for Sable. It holds no code of its own: `sable/` (with its
 | `artifact-e2e-evaluation` | running or checking the artifact evaluation, what is in scope, checks between steps, failures |
 | `artifact-submodules` | cloning and inspecting the submodules, moving their pointers after a push |
 | `no-ai-slop` | editing prose (README, docs, skills) to remove AI-writing patterns; from [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop), MIT |
+| `technical-writing` | writing and revising READMEs, docs and skills: concise, direct technical prose; use together with `no-ai-slop` |
 
 Each submodule has its own skills for its internals: `sable/.claude/skills/` (toolchain, Feldera's DBSP, datasets, circuit generation, running experiments) and `ggplots/.claude/skills/` (conda environment, rpy2, notebooks).
 

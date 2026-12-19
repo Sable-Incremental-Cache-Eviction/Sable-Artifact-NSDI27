@@ -1,16 +1,16 @@
 # Sable Artifact for NSDI '27
 
-This repository is the artifact for the NSDI '27 paper on Sable. It brings together, as git submodules, the code and data needed to reproduce the paper's end-to-end evaluation:
+This repository contains the artifact for the NSDI '27 paper on Sable. It includes three repositories as git submodules:
 
-- Sable: https://github.com/Sable-Incremental-Cache-Eviction/sable (at `sable/`)
-- Rulesets and pipeline configurations: https://github.com/Sable-Incremental-Cache-Eviction/rulesets (a submodule of Sable, at `sable/rulesets/`)
-- Plotting notebooks: https://github.com/Sable-Incremental-Cache-Eviction/ggplots (at `ggplots/`)
+- [sable](https://github.com/Sable-Incremental-Cache-Eviction/sable) (`sable/`): the Sable implementation.
+- [rulesets](https://github.com/Sable-Incremental-Cache-Eviction/rulesets) (`sable/rulesets/`): the OpenFlow rulesets, traffic traces and pipeline configurations, included as a submodule of Sable.
+- [ggplots](https://github.com/Sable-Incremental-Cache-Eviction/ggplots) (`ggplots/`): the notebooks that plot the paper's figures.
 
-The artifact evaluation covers the end-to-end experiments: Sable runs 20 experiments (four OpenFlow pipelines, five update scenarios each), and the ggplots notebooks turn their logs into the end-to-end figures. Everything runs on a single Linux machine.
+The artifact reproduces the paper's end-to-end evaluation: 20 Sable experiments, four OpenFlow pipelines with five update scenarios each, and the notebooks that plot the end-to-end figures from their logs.
 
 # Tested environment
 
-We ran and verified the artifact evaluation on this machine; the times given below come from it.
+We verified all experiments on the following machine and report the corresponding runtimes below.
 
 | | |
 |---|---|
@@ -21,7 +21,11 @@ We ran and verified the artifact evaluation on this machine; the times given bel
 
 # Setup
 
-The experiments need one Linux machine (x86_64); the [tested environment](#tested-environment) above is one example. You need about 5 GB of disk space, network access for the first build (cargo downloads about 210 MB) and for creating the conda environments, and `sudo` for the system packages.
+The experiments require a single x86-64 Linux machine with:
+
+- At least 5 GB of free disk space.
+- Internet access to download Cargo dependencies (~210 MB) and create conda environments.
+- `sudo` access to install system packages.
 
 ## 1. System packages
 
@@ -32,7 +36,7 @@ sudo apt-get install -y build-essential pkg-config git curl
 
 ## 2. Rust
 
-Sable builds with Rust 1.83.0, which `sable/rust-toolchain.toml` selects automatically, and needs a nightly toolchain with `rustfmt` to format the code it generates:
+Sable builds with Rust 1.83.0, which `sable/rust-toolchain.toml` selects automatically. The code generator also needs a nightly toolchain with `rustfmt`.
 
 ```sh
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
@@ -43,7 +47,7 @@ rustup toolchain install nightly --profile minimal --component rustfmt
 
 ## 3. Conda
 
-If you do not have conda, install [Miniforge](https://github.com/conda-forge/miniforge), which uses the conda-forge channel only:
+Install [Miniforge](https://github.com/conda-forge/miniforge) if conda is not already installed:
 
 ```sh
 curl -fsSL -o /tmp/miniforge.sh \
@@ -52,27 +56,27 @@ bash /tmp/miniforge.sh -b -p "$HOME/miniforge3"
 source "$HOME/miniforge3/etc/profile.d/conda.sh"
 ```
 
-With Miniconda or Anaconda instead, conda may refuse to create environments until you accept Anaconda's Terms of Service (`CondaToSNonInteractiveError`). All packages here come from conda-forge, so either accept those terms (`conda tos accept`) or use Miniforge.
+Miniconda and Anaconda also work, but recent versions may refuse to create environments until you accept Anaconda's Terms of Service (`CondaToSNonInteractiveError`). All packages come from conda-forge, so either run `conda tos accept` or use Miniforge.
 
 ## 4. Clone the artifact and create the environments
 
-Clone with `--recurse-submodules`: it fetches Sable, ggplots and Sable's own `rulesets` submodule.
+`--recurse-submodules` fetches Sable, ggplots and Sable's `rulesets` submodule:
 
 ```sh
 git clone --recurse-submodules https://github.com/Sable-Incremental-Cache-Eviction/Sable-Artifact-NSDI27.git
 cd Sable-Artifact-NSDI27
 ```
 
-If you cloned without it, run `git submodule update --init --recursive`.
+For an existing clone, run `git submodule update --init --recursive`.
 
-Sable and ggplots each have their own conda environment:
+Create the conda environments for Sable and ggplots:
 
 ```sh
 conda env create -f sable/environment.yml      # "sable": the dataset and code generators
 conda env create -f ggplots/environment.yml    # "ggplots": Python, R and rpy2 for the notebooks
 ```
 
-Check that everything is in place:
+Verify the setup:
 
 ```sh
 ls sable/rulesets/configs        # five pipeline configurations
@@ -84,7 +88,7 @@ ls -l ggplots/results            # results -> ../sable/results
 
 ## Run the end-to-end evaluation
 
-This takes about 20 minutes. In every new terminal, first run `source "$HOME/miniforge3/etc/profile.d/conda.sh"` (or your conda installation) and `source "$HOME/.cargo/env"`.
+The evaluation takes about 20 minutes. Start every new terminal with `source "$HOME/miniforge3/etc/profile.d/conda.sh"` (or the equivalent for your conda installation) and `source "$HOME/.cargo/env"`.
 
 ### 1. Generate the datasets and circuits, and build Sable
 
@@ -101,11 +105,11 @@ done
 cargo build --release
 ```
 
-The datasets go to `sable/rulesets/updates/` and `sable/rulesets/generated/`, the generated code to `sable/src/circuits/` and `sable/src/bin/`. The first build downloads Feldera's DBSP and about 440 crates.
+The datasets go to `sable/rulesets/updates/` and `sable/rulesets/generated/`, and the generated code to `sable/src/circuits/` and `sable/src/bin/`. The first build also downloads Feldera's DBSP and about 440 crates.
 
 ### 2. Run the 20 experiments
 
-Each experiment is a run, which writes `results/sable-<config>-<pattern>.log`, and a timing profile, which reads the run's profiles and writes `results/timing-<config>-<pattern>.log`:
+Each experiment has two steps. `make run` executes the experiment and writes `results/sable-<config>-<pattern>.log`. `make sable-timing-profile` extracts the timings from the run's profiles into `results/timing-<config>-<pattern>.log`.
 
 ```sh
 for config in cord-ofdpa pisces-l2l3-acl ovn-logical-switch antrea-ovs; do
@@ -116,7 +120,7 @@ for config in cord-ofdpa pisces-l2l3-acl ovn-logical-switch antrea-ovs; do
 done
 ```
 
-A run takes a few seconds and a timing profile 20 to 55 seconds. Check that all 20 runs finished:
+Each run takes a few seconds and each timing profile 20–55 seconds. Verify that all 20 experiments completed:
 
 ```sh
 grep -l "Final circuit graph profile after delete" results/sable-*.log | wc -l    # 20
@@ -135,25 +139,27 @@ for nb in results-e2e e2e-speedup-and-stale-cache-packets-and-latency e2e-cache-
 done
 ```
 
-`results-e2e` parses the logs into `ggplots/csv/`; the other two notebooks draw the figures into `ggplots/generated/`:
+`results-e2e` parses the logs into `ggplots/csv/`, and the other two notebooks write the figures to `ggplots/generated/`:
 
-| PDF | What it shows |
+| PDF | Contents |
 |---|---|
 | `sable_speedup.pdf` | TTE speedup of brute-force recomputation and Sable over iterative revalidation, per pipeline and update scenario |
 | `sable_stale_cache.pdf` | packets processed with stale cache entries during an update, for iterative revalidation, brute force and Sable |
 | `sable_forwarding_latency.pdf` | end-to-end forwarding latency |
-| `sable_stale_cache_and_speedup.pdf`, `sable_stale_cache_and_speedup_and_latency.pdf` | the figures above combined |
-| `sable_cache_evictions.pdf` | cache entries each update scenario evicts |
+| `sable_stale_cache_and_speedup.pdf`, `sable_stale_cache_and_speedup_and_latency.pdf` | combinations of the figures above |
+| `sable_cache_evictions.pdf` | cache entries evicted by each update scenario |
 
-The iterative-revalidation baseline comes from OVS logs that were measured once on separate hardware and are committed in `ggplots/data/ovs/`; the artifact does not rerun OVS.
+The iterative-revalidation baseline uses OVS logs measured once on separate hardware and committed in `ggplots/data/ovs/`. The artifact does not rerun OVS.
 
-### What to expect
+### Expected results
 
-The counts in the logs (rules, updates, evictions, megaflows) depend only on the datasets, which are generated deterministically, so they are the same on every machine. Times depend on the hardware: Sable's absolute times, and therefore the speedups, differ from the paper's, while the relative order of Sable, brute force and iterative revalidation should hold. The forwarding-latency figure adds random jitter to its samples, so it changes slightly between runs.
+- The counts in the logs (rules, updates, evictions and megaflows) depend only on the datasets, which are generated deterministically, so they match on every machine.
+- Timings depend on the hardware, so absolute times and speedups differ from the paper. The relative order of Sable, brute force and iterative revalidation should hold.
+- The forwarding-latency figure adds random jitter to its samples and varies slightly between runs.
 
-## Run one experiment for one pipeline
+## Run a single experiment
 
-Pick a pipeline (`cord-ofdpa`, `pisces-l2l3-acl`, `ovn-logical-switch`, `antrea-ovs`) and an update scenario (`security`, `pruning`, `recovery`, `elasticity`, `telemetry`), then, from `sable/` with the `sable` environment active:
+Pick a pipeline (`cord-ofdpa`, `pisces-l2l3-acl`, `ovn-logical-switch` or `antrea-ovs`) and an update scenario (`security`, `pruning`, `recovery`, `elasticity` or `telemetry`). From `sable/`, with the `sable` environment active:
 
 ```sh
 make generate-pipebench-updates-for-sable config=pisces-l2l3-acl
@@ -163,11 +169,11 @@ make run config=pisces-l2l3-acl update_pattern=security
 make sable-timing-profile config=pisces-l2l3-acl update_pattern=security
 ```
 
-`results/timing-pisces-l2l3-acl-security.log` ends with the time to update (TTU) for insertions and deletions, for the full circuit and with early evictions.
+`results/timing-pisces-l2l3-acl-security.log` ends with the time to update (TTU) of insertions and deletions, for the full circuit and with early evictions.
 
 ## Run all experiments (optional)
 
-The paper's microbenchmarks are outside the artifact evaluation. To run them, follow the [Sable README](https://github.com/Sable-Incremental-Cache-Eviction/sable#readme) (steps 6 and 7 run every experiment) and then the [ggplots README](https://github.com/Sable-Incremental-Cache-Eviction/ggplots#readme) for the remaining notebooks.
+The paper's microbenchmarks are outside the scope of the artifact evaluation. To run them, follow steps 6 and 7 of the [Sable README](https://github.com/Sable-Incremental-Cache-Eviction/sable#readme), then the [ggplots README](https://github.com/Sable-Incremental-Cache-Eviction/ggplots#readme) for the remaining notebooks.
 
 # Repository layout
 
