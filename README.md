@@ -8,9 +8,22 @@ This repository is the artifact for the NSDI '27 paper on Sable. It brings toget
 
 The artifact evaluation covers the end-to-end experiments: Sable runs 20 experiments (four OpenFlow pipelines, five update scenarios each), and the ggplots notebooks turn their logs into the end-to-end figures. Everything runs on a single Linux machine.
 
+# Tested environment
+
+We ran and verified the artifact evaluation on this machine; the times given below come from it.
+
+| | |
+|---|---|
+| Machine | KVM virtual machine |
+| CPU | Intel Xeon Gold 6530, 32 vCPUs (2 sockets × 16 cores) |
+| Memory | 128 GB |
+| Disk | 491 GB |
+| OS | Ubuntu 22.04.5 LTS, Linux 5.15 |
+| Toolchain | Rust 1.83.0, GCC 11.4.0, conda with Python 3.10 |
+
 # Setup
 
-The experiments need one Linux machine (x86_64). We tested on Ubuntu 22.04 with 32 cores. You need about 5 GB of disk space, network access for the first build (cargo downloads about 210 MB) and for creating the conda environments, and `sudo` for the system packages.
+The experiments need one Linux machine (x86_64); the [tested environment](#tested-environment) above is one example. You need about 5 GB of disk space, network access for the first build (cargo downloads about 210 MB) and for creating the conda environments, and `sudo` for the system packages.
 
 ## 1. System packages
 
