@@ -12,8 +12,8 @@ asked.
 | What | Where | Count |
 |---|---|---|
 | pipelines | `cord-ofdpa`, `pisces-l2l3-acl`, `ovn-logical-switch`, `antrea-ovs` | 4 |
-| update scenarios | `security`, `pruning`, `recovery`, `elasticity`, `telemetry` | 5 |
-| Sable experiments | each pipeline × scenario: a run log and a timing log | 20 |
+| update patterns | `security`, `pruning`, `recovery`, `elasticity`, `telemetry` | 5 |
+| Sable experiments | each pipeline × pattern: a run log and a timing log | 20 |
 | notebooks | `results-e2e`, `e2e-speedup-and-stale-cache-packets-and-latency`, `e2e-cache-evictions` | 3 |
 | figures | `ggplots/generated/sable_*.pdf` | 6 |
 

@@ -10,7 +10,7 @@ This repository contains the artifact for the NSDI '27 paper on Sable. It includ
 - [rulesets](https://github.com/Sable-Incremental-Cache-Eviction/rulesets) (`sable/rulesets/`): the OpenFlow rulesets, traffic traces and pipeline configurations, included as a submodule of Sable.
 - [ggplots](https://github.com/Sable-Incremental-Cache-Eviction/ggplots) (`ggplots/`): the notebooks that plot the paper's figures.
 
-The artifact reproduces the paper's end-to-end evaluation: 20 Sable experiments, four OpenFlow pipelines with five update scenarios each, and the notebooks that plot the end-to-end figures from their logs.
+The artifact reproduces the paper's end-to-end evaluation: 20 Sable experiments, four OpenFlow pipelines with five update patterns each, and the notebooks that plot the end-to-end figures from their logs.
 
 # Tested environment
 
@@ -149,8 +149,8 @@ The final PDFs are in `Sable-Artifact-NSDI27/ggplots/generated/`:
 
 | Paper figure | PDF | Contents |
 |---|---|---|
-| Figure 4 | `sable_cache_evictions.pdf` | cache entries evicted by each update scenario |
-| Figure 5 a,b,c | `sable_stale_cache_and_speedup_and_latency.pdf` | (a) packets processed with stale cache entries at 100 Gbps; (b) TTE speedup of brute-force recomputation and Sable over iterative revalidation; (c) per-packet forwarding latency. Each panel compares iterative revalidation, brute force and Sable across the four pipelines and five update scenarios. |
+| Figure 4 | `sable_cache_evictions.pdf` | cache entries evicted by each update pattern |
+| Figure 5 a,b,c | `sable_stale_cache_and_speedup_and_latency.pdf` | (a) packets processed with stale cache entries at 100 Gbps; (b) TTE speedup of brute-force recomputation and Sable over iterative revalidation; (c) per-packet forwarding latency. Each panel compares iterative revalidation, brute force and Sable across the four pipelines and five update patterns. |
 
 ### Interpreting the results
 
@@ -160,7 +160,7 @@ The final PDFs are in `Sable-Artifact-NSDI27/ggplots/generated/`:
 
 ## Run a single experiment
 
-Pick a pipeline (`cord-ofdpa`, `pisces-l2l3-acl`, `ovn-logical-switch` or `antrea-ovs`) and an update scenario (`security`, `pruning`, `recovery`, `elasticity` or `telemetry`). From `sable/`, with the `sable` environment active:
+Pick a pipeline (`cord-ofdpa`, `pisces-l2l3-acl`, `ovn-logical-switch` or `antrea-ovs`) and an update pattern (`security`, `pruning`, `recovery`, `elasticity` or `telemetry`). From `sable/`, with the `sable` environment active:
 
 ```sh
 make generate-pipebench-updates-for-sable config=pisces-l2l3-acl
