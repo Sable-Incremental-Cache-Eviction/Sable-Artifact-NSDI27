@@ -1,0 +1,36 @@
+# CLAUDE.md
+
+This file provides guidance to coding agents (claude, codex, opencode, etc.) when working with code in this repository.
+
+## What this repository is
+
+The NSDI '27 artifact for Sable. It holds no code of its own: `sable/` (with its `rulesets/` submodule) and `ggplots/` are git submodules, and [README.md](README.md) walks a reviewer from a fresh machine to the end-to-end figures. The artifact evaluation covers only the end-to-end evaluation: 20 Sable experiments and three ggplots notebooks.
+
+## Skills
+
+| Skill | Use it for |
+|---|---|
+| `artifact-e2e-evaluation` | running or checking the artifact evaluation, what is in scope, checks between steps, failures |
+| `artifact-submodules` | cloning and inspecting the submodules, moving their pointers after a push |
+| `no-ai-slop` | editing prose (README, docs, skills) to remove AI-writing patterns; from [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop), MIT |
+
+Each submodule has its own skills for its internals: `sable/.claude/skills/` (toolchain, Feldera's DBSP, datasets, circuit generation, running experiments) and `ggplots/.claude/skills/` (conda environment, rpy2, notebooks).
+
+## Layout
+
+```
+sable/                Sable (submodule)
+  rulesets/           rulesets and pipeline configurations (submodule of sable)
+  results/            run and timing logs, written by the experiments (gitignored)
+ggplots/              plotting notebooks (submodule)
+  results -> ../sable/results
+  data/               committed inputs (OVS baseline logs, CAIDA packet sizes)
+  csv/, generated/    notebook outputs (gitignored)
+```
+
+## Working rules
+
+- Sable commands run from `sable/` with the `sable` conda environment; notebooks run from `ggplots/` with the `ggplots` environment.
+- Never delete `sable/results/*.log`; the notebooks read them and regenerating takes time.
+- Change code in the sable, ggplots or rulesets repositories, push there, then move the pointer here (`artifact-submodules`). Keep the pointers at the latest pushed commits.
+- Keep this repository's README about the artifact; the sable and ggplots READMEs stay independent of it.
