@@ -65,16 +65,19 @@ missing.
 | 20 runs + timing profiles | about 15 minutes; a run takes seconds, a timing profile 20–55 s |
 | three notebooks | under a minute |
 
-## What to compare
+## What the numbers represent
 
-- Counts in the logs (rules, updates, evictions, megaflows) are deterministic: they come
-  from the seeded datasets and are identical on every machine.
-- Times depend on the hardware, so the speedups differ from the paper's; the order of
-  Sable, brute force and iterative revalidation should hold.
-- The iterative-revalidation baseline comes from committed OVS logs in
-  `ggplots/data/ovs/`; nothing in the artifact reruns OVS.
-- `results-e2e` adds random jitter to the forwarding-latency samples, so that figure
+- Counts in the logs (rules, updates, evictions, megaflows) are determined by the
+  datasets, which are generated from a fixed seed.
+- Sable's times are measured on the machine that runs the experiments.
+- Iterative revalidation's times come from the committed OVS logs in
+  `ggplots/data/ovs/`; nothing in the artifact reruns OVS. The Figure 5b speedups relate
+  those fixed OVS times to Sable's times on the current machine.
+- `results-e2e` adds random jitter to the forwarding-latency samples, so Figure 5c
   changes slightly between runs.
+
+Describe results in these terms; do not compare them with numbers from other runs or
+from the paper in user-facing text.
 
 ## Failures
 
