@@ -16,7 +16,7 @@ The artifact reproduces the paper's end-to-end evaluation: 20 Sable experiments,
 
 We verified all experiments on the following machine and report the corresponding runtimes below.
 
-| | |
+| Component | Specification |
 |---|---|
 | CPU | Intel Xeon Gold 6530 @ 2.1 GHz, 32 CPU cores (2 sockets × 16 cores) |
 | Memory | 128 GB |
