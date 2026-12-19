@@ -27,8 +27,8 @@ We verified all experiments on the following machine and report the correspondin
 
 The experiments require a single x86-64 Linux machine with:
 
-- At least 5 GB of free disk space.
-- Internet access to download Cargo dependencies (~210 MB) and create conda environments.
+- At least 10 GB of free disk space.
+- Internet access to download Cargo dependencies (~470 MB) and create conda environments.
 - `sudo` access to install system packages.
 
 ## 1. System packages
@@ -109,7 +109,7 @@ done
 cargo build --release
 ```
 
-The datasets go to `sable/rulesets/updates/` and `sable/rulesets/generated/`, and the generated code to `sable/src/circuits/` and `sable/src/bin/`. The first build also downloads Feldera's DBSP and about 440 crates.
+The datasets go to `sable/rulesets/updates/` and `sable/rulesets/generated/`, and the generated code to `sable/src/circuits/` and `sable/src/bin/`. The first build also downloads Feldera's DBSP and about 370 crates from crates.io.
 
 ### 2. Run the 20 experiments
 

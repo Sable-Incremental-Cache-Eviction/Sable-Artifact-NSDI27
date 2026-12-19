@@ -61,7 +61,7 @@ missing.
 |---|---|
 | conda environments | a few minutes |
 | datasets + code for four pipelines | about 1 minute |
-| `cargo build --release` | about 3 minutes (first build downloads about 210 MB) |
+| `cargo build --release` | about 3 minutes (first build downloads about 470 MB) |
 | 20 runs + timing profiles | about 15 minutes; a run takes seconds, a timing profile 20–55 s |
 | three notebooks | under a minute |
 
