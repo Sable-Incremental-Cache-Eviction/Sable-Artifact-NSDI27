@@ -179,13 +179,17 @@ The paper's microbenchmarks are outside the scope of the artifact evaluation. To
 # Repository layout
 
 ```
-sable/                Sable (submodule)
-  rulesets/           rulesets, traffic traces and pipeline configurations (submodule of Sable)
-  results/            the experiment logs
-ggplots/              plotting notebooks (submodule)
-  results -> ../sable/results
-  data/               committed inputs: OVS baseline logs, CAIDA packet sizes
-  generated/          the final figures (PDFs)
+Sable-Artifact-NSDI27/
+├── sable/                          # Submodule: the Sable implementation
+│   ├── rulesets/                   # Submodule: rulesets, traffic and pipeline configurations
+│   └── results/                    # Run and timing logs, written by the experiments
+├── ggplots/                        # Submodule: plotting notebooks
+│   ├── results -> ../sable/results
+│   ├── data/                       # Committed inputs: OVS baseline logs, CAIDA packet sizes
+│   └── generated/                  # The final figures (PDFs)
+├── assets/                         # Logo
+├── .claude/                        # Agent skills (.agents/ links here)
+└── README.md, CLAUDE.md, LICENSE
 ```
 
 # Reference
