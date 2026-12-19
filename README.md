@@ -18,7 +18,7 @@ We verified all experiments on the following machine and report the correspondin
 
 | | |
 |---|---|
-| CPU | Intel Xeon Gold 6530, 32 vCPUs (2 sockets × 16 cores) |
+| CPU | Intel Xeon Gold 6530, 32 cores (2 sockets × 16 cores) |
 | Memory | 128 GB |
 | OS | Ubuntu 22.04.5 LTS, Linux 5.15 |
 | Toolchain | Rust 1.83.0, GCC 11.4.0, conda with Python 3.10 |
@@ -143,15 +143,16 @@ for nb in results-e2e e2e-speedup-and-stale-cache-packets-and-latency e2e-cache-
 done
 ```
 
-`results-e2e` parses the logs into `ggplots/csv/`, and the other two notebooks write the figures to `ggplots/generated/`:
+`results-e2e` parses the logs into `ggplots/csv/`, and the other two notebooks write the paper's end-to-end figures to `ggplots/generated/`:
 
-| PDF | Contents |
-|---|---|
-| `sable_speedup.pdf` | TTE speedup of brute-force recomputation and Sable over iterative revalidation, per pipeline and update scenario |
-| `sable_stale_cache.pdf` | packets processed with stale cache entries during an update, for iterative revalidation, brute force and Sable |
-| `sable_forwarding_latency.pdf` | end-to-end forwarding latency |
-| `sable_stale_cache_and_speedup.pdf`, `sable_stale_cache_and_speedup_and_latency.pdf` | combinations of the figures above |
-| `sable_cache_evictions.pdf` | cache entries evicted by each update scenario |
+| Paper figure | PDF in `ggplots/generated/` | Contents |
+|---|---|---|
+| Figure 4 | `sable_cache_evictions.pdf` | cache entries evicted by each update scenario |
+| Figure 5 | `sable_stale_cache_and_speedup_and_latency.pdf` | panels (a), (b) and (c) below |
+| Figure 5a | `sable_stale_cache.pdf` | packets processed with stale cache entries at 100 Gbps, for iterative revalidation, brute force and Sable |
+| Figure 5b | `sable_speedup.pdf` | TTE speedup of brute-force recomputation and Sable over iterative revalidation |
+| Figure 5c | `sable_forwarding_latency.pdf` | per-packet forwarding latency |
+| Figures 5a and 5b | `sable_stale_cache_and_speedup.pdf` | panels (a) and (b) only |
 
 The iterative-revalidation baseline uses OVS logs measured once on separate hardware and committed in `ggplots/data/ovs/`. The artifact does not rerun OVS.
 
@@ -189,6 +190,20 @@ ggplots/              plotting notebooks (submodule)
   results -> ../sable/results
   data/               committed inputs: OVS baseline logs, CAIDA packet sizes
   generated/          the figures
+```
+
+# Reference
+
+Please cite this paper when using Sable:
+
+```bibtex
+@inproceedings{zulfiqar2027sable,
+title = {{Incremental Cache Eviction for Modern vSwitches}},
+author = {Zulfiqar, Annus and Pfaff, Ben and Antichi, Gianni and Shahbaz, Muhammad},
+booktitle = {Proceedings of the 24th USENIX Symposium on Networked Systems Design and Implementation},
+year = {2027},
+publisher = {USENIX Association},
+}
 ```
 
 # Contact Us
