@@ -92,7 +92,7 @@ ls -l ggplots/results            # results -> ../sable/results
 
 ## Run the end-to-end evaluation
 
-The evaluation takes about 20 minutes. Start every new terminal with `source "$HOME/miniforge3/etc/profile.d/conda.sh"` (or the equivalent for your conda installation) and `source "$HOME/.cargo/env"`.
+The evaluation takes about 20 minutes and writes the final figures, as PDFs, to `Sable-Artifact-NSDI27/ggplots/generated/`. Start every new terminal with `source "$HOME/miniforge3/etc/profile.d/conda.sh"` (or the equivalent for your conda installation) and `source "$HOME/.cargo/env"`.
 
 ### 1. Generate the datasets and circuits, and build Sable
 
@@ -143,9 +143,11 @@ for nb in results-e2e e2e-speedup-and-stale-cache-packets-and-latency e2e-cache-
 done
 ```
 
-`results-e2e` parses the logs into `ggplots/csv/`, and the other two notebooks write the paper's end-to-end figures to `ggplots/generated/`:
+`results-e2e` parses the logs into `ggplots/csv/`, and the other two notebooks plot the paper's end-to-end figures from those CSVs.
 
-| Paper figure | PDF in `ggplots/generated/` | Contents |
+The final PDFs are in `Sable-Artifact-NSDI27/ggplots/generated/`:
+
+| Paper figure | PDF | Contents |
 |---|---|---|
 | Figure 4 | `sable_cache_evictions.pdf` | cache entries evicted by each update scenario |
 | Figure 5 a,b,c | `sable_stale_cache_and_speedup_and_latency.pdf` | (a) packets processed with stale cache entries at 100 Gbps; (b) TTE speedup of brute-force recomputation and Sable over iterative revalidation; (c) per-packet forwarding latency. Each panel compares iterative revalidation, brute force and Sable across the four pipelines and five update scenarios. |
@@ -183,7 +185,7 @@ sable/                Sable (submodule)
 ggplots/              plotting notebooks (submodule)
   results -> ../sable/results
   data/               committed inputs: OVS baseline logs, CAIDA packet sizes
-  generated/          the figures
+  generated/          the final figures (PDFs)
 ```
 
 # Reference
