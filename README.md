@@ -18,7 +18,7 @@ We verified all experiments on the following machine and report the correspondin
 
 | | |
 |---|---|
-| CPU | Intel Xeon Gold 6530, 32 CPU cores (2 sockets × 16 cores) |
+| CPU | Intel Xeon Gold 6530 @ 2.1 GHz, 32 CPU cores (2 sockets × 16 cores) |
 | Memory | 128 GB |
 | OS | Ubuntu 22.04.5 LTS, Linux 5.15 |
 | Toolchain | Rust 1.83.0, GCC 11.4.0, conda with Python 3.10 |
