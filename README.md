@@ -14,7 +14,6 @@ We ran and verified the artifact evaluation on this machine; the times given bel
 
 | | |
 |---|---|
-| Machine | KVM virtual machine |
 | CPU | Intel Xeon Gold 6530, 32 vCPUs (2 sockets × 16 cores) |
 | Memory | 128 GB |
 | OS | Ubuntu 22.04.5 LTS, Linux 5.15 |
