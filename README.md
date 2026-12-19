@@ -7,10 +7,10 @@
 This repository contains the artifact for the NSDI '27 paper on Sable. It includes three repositories as git submodules:
 
 - [sable](https://github.com/Sable-Incremental-Cache-Eviction/sable) (`sable/`): the Sable implementation.
-- [rulesets](https://github.com/Sable-Incremental-Cache-Eviction/rulesets) (`sable/rulesets/`): the OpenFlow rulesets, traffic traces and pipeline configurations, included as a submodule of Sable.
+- [rulesets](https://github.com/Sable-Incremental-Cache-Eviction/rulesets) (`sable/rulesets/`): the Openflow rulesets, traffic traces and pipeline configurations, included as a submodule of Sable.
 - [ggplots](https://github.com/Sable-Incremental-Cache-Eviction/ggplots) (`ggplots/`): the notebooks that plot the paper's figures.
 
-The artifact reproduces the paper's end-to-end evaluation: 20 Sable experiments, four OpenFlow pipelines with five update patterns each, and the notebooks that plot the end-to-end figures from their logs.
+The artifact reproduces the paper's end-to-end evaluation: 20 Sable experiments, four Openflow pipelines with five update patterns each, and the notebooks that plot the end-to-end figures from their logs.
 
 # Tested environment
 
