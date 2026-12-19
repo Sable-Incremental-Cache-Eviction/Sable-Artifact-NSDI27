@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/sable.png" alt="Sable: Incremental Cache Eviction" width="500"/>
+</p>
+
 # Sable Artifact for NSDI '27
 
 This repository contains the artifact for the NSDI '27 paper on Sable. It includes three repositories as git submodules:
