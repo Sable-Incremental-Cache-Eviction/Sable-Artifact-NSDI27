@@ -148,11 +148,7 @@ done
 | Paper figure | PDF in `ggplots/generated/` | Contents |
 |---|---|---|
 | Figure 4 | `sable_cache_evictions.pdf` | cache entries evicted by each update scenario |
-| Figure 5 | `sable_stale_cache_and_speedup_and_latency.pdf` | panels (a), (b) and (c) below |
-| Figure 5a | `sable_stale_cache.pdf` | packets processed with stale cache entries at 100 Gbps, for iterative revalidation, brute force and Sable |
-| Figure 5b | `sable_speedup.pdf` | TTE speedup of brute-force recomputation and Sable over iterative revalidation |
-| Figure 5c | `sable_forwarding_latency.pdf` | per-packet forwarding latency |
-| Figures 5a and 5b | `sable_stale_cache_and_speedup.pdf` | panels (a) and (b) only |
+| Figure 5 a,b,c | `sable_stale_cache_and_speedup_and_latency.pdf` | (a) packets processed with stale cache entries at 100 Gbps; (b) TTE speedup of brute-force recomputation and Sable over iterative revalidation; (c) per-packet forwarding latency. Each panel compares iterative revalidation, brute force and Sable across the four pipelines and five update scenarios. |
 
 The iterative-revalidation baseline uses OVS logs measured once on separate hardware and committed in `ggplots/data/ovs/`. The artifact does not rerun OVS.
 
