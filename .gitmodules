@@ -1,0 +1,6 @@
+[submodule "sable"]
+	path = sable
+	url = https://github.com/Sable-Incremental-Cache-Eviction/sable.git
+[submodule "ggplots"]
+	path = ggplots
+	url = https://github.com/Sable-Incremental-Cache-Eviction/ggplots.git
